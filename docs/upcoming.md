@@ -43,7 +43,7 @@ No firmware updates required! ✅
 
 ## 🧪 Development improvements
 - *(Testing)* Robot CAN and NXP logs now reach Puls for robots whose serial ends in MT or AN [#9338]
-- *(To Do)* RAP can now pull bot logs from 42 more Locust Grove Ants (A-172 to A-213) [#9585]
+- *(Testing)* RAP can now pull bot logs from 42 more Locust Grove Ants (A-172 to A-213) [#9585]
 - *(Tested)* Loki MinIO pods no longer set off false memory alerts from cached memory [#9462]
 - *(Tested)* Microsoft-managed AKS Arc pods no longer page the team when they run out of memory [#9505]
 
