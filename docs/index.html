@@ -229,12 +229,19 @@
             }
 
             // Work status markers written as *(To Do)* in markdown, drawn as outlined badges.
+            // Upcoming releases only. Leftover *(In QA)* renders as Testing.
             var STATUS_CLASSES = {
                 'To Do': 'status-badge-todo',
                 'In Dev': 'status-badge-dev',
-                'In QA': 'status-badge-qa',
+                'In Review': 'status-badge-review',
+                'Testing': 'status-badge-testing',
+                'Tested': 'status-badge-tested',
+                'In QA': 'status-badge-testing',
             };
-            var STATUS_RE = /^\s*\((To Do|In Dev|In QA)\)\s*$/;
+            var STATUS_LABELS = {
+                'In QA': 'Testing',
+            };
+            var STATUS_RE = /^\s*\((To Do|In Dev|In Review|Testing|Tested|In QA)\)\s*$/;
 
             function badgeStatuses(root) {
                 root.querySelectorAll('em').forEach(function (em) {
@@ -242,10 +249,16 @@
                     if (!match || em.children.length) {
                         return;
                     }
+                    var key = match[1];
                     var badge = (root.ownerDocument || document).createElement('span');
-                    badge.className = 'status-badge ' + STATUS_CLASSES[match[1]];
-                    badge.textContent = match[1];
+                    badge.className = 'status-badge ' + STATUS_CLASSES[key];
+                    badge.textContent = STATUS_LABELS[key] || key;
                     em.parentNode.replaceChild(badge, em);
+                    // The badge's right margin is the only gap, so every line gets the same spacing.
+                    var next = badge.nextSibling;
+                    if (next && next.nodeType === 3) {
+                        next.nodeValue = next.nodeValue.replace(/^\s+/, '');
+                    }
                 });
             }
 
@@ -289,6 +302,10 @@
 
                 groupTags(root);
                 badgeStatuses(root);
+                var sidebar = document.querySelector('.sidebar-nav') || document.querySelector('.sidebar');
+                if (sidebar && sidebar !== root) {
+                    badgeStatuses(sidebar);
+                }
             }
 
             window.SIMPL_TICKETS = {
@@ -435,6 +452,37 @@
                             setTimeout(scrollToTop, 0);
                         }
                     });
+                },
+                // Official docsify zoom-image has no $docsify options for
+                // margin/background (defaults: margin 0, white overlay).
+                function (hook) {
+                    var zoom;
+
+                    hook.doneEach(function () {
+                        var elms = Array.prototype.filter.call(
+                            document.querySelectorAll(
+                                '.markdown-section img:not(.emoji):not([data-no-zoom])'
+                            ),
+                            function (elm) {
+                                if (elm.closest && elm.closest('a')) {
+                                    return false;
+                                }
+                                var src = elm.getAttribute('src') || '';
+                                return src.indexOf('simpl_automation_logo') === -1;
+                            }
+                        );
+
+                        if (zoom) {
+                            zoom.detach();
+                        }
+
+                        if (typeof mediumZoom === 'function' && elms.length) {
+                            zoom = mediumZoom(elms, {
+                                margin: 24,
+                                background: 'hsla(208, 50%, 5%, 0.92)',
+                            });
+                        }
+                    });
                 }
             ]
         };
@@ -465,6 +513,9 @@
             return false;
         };
     </script>
+
+    <!-- medium-zoom (used by the image lightbox plugin above) -->
+    <script src="https://cdn.jsdelivr.net/npm/medium-zoom@1/dist/medium-zoom.min.js"></script>
 
     <!-- docsify -->
     <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/docsify.min.js"></script>

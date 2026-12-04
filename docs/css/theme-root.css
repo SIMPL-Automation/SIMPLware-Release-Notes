@@ -18,7 +18,9 @@
     --color-simpl-lavender: hsl(270, 70%, 92%);
     --color-status-todo: hsl(43, 90%, 60%);
     --color-status-dev: hsl(25, 90%, 60%);
-    --color-status-qa: hsl(172, 55%, 52%);
+    --color-status-review: hsl(210, 80%, 62%);
+    --color-status-testing: hsl(172, 55%, 52%);
+    --color-status-tested: hsl(142, 60%, 50%);
     --lightGradient: linear-gradient(to right, var(--color-simpl-night), var(--color-simpl-blue), var(--color-simpl-blue), var(--color-simpl-blue), var(--color-simpl-night));
     --darkGradient: linear-gradient(to right, var(--color-simpl-sky), var(--color-simpl-rain), var(--color-simpl-rain), var(--color-simpl-rain), var(--color-simpl-sky));
 

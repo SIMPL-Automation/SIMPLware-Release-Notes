@@ -129,29 +129,47 @@
     background-color: var(--color-simpl-lavender);
 }
 
-/* Work status of an unfinished item, e.g. To Do; outlined so it doesn't read as a link. */
-.markdown-section .status-badge {
+/* Work status of an upcoming-release item, e.g. To Do or Tested; outlined so it doesn't read as a link. */
+.markdown-section .status-badge,
+.sidebar-nav .status-badge {
     display: inline-block;
-    padding: 0 0.8em;
-    margin: 0.2em 0 0.2em 0.5em;
+    /* Fixed width in em so it scales with the text on any screen; fits the longest label, In Review. */
+    box-sizing: border-box;
+    min-width: 5.9em;
+    padding: 0 0.6em;
+    text-align: center;
+    margin: 0.2em 0.75em 0.2em 0;
     border: 1.5px solid currentColor;
-    border-radius: 999px;
+    border-radius: 0.3em;
     font-size: 14px;
     font-weight: 700;
     vertical-align: middle;
     white-space: nowrap;
 }
 
-.markdown-section .status-badge-todo {
+.markdown-section .status-badge-todo,
+.sidebar-nav .status-badge-todo {
     color: var(--color-status-todo);
 }
 
-.markdown-section .status-badge-dev {
+.markdown-section .status-badge-dev,
+.sidebar-nav .status-badge-dev {
     color: var(--color-status-dev);
 }
 
-.markdown-section .status-badge-qa {
-    color: var(--color-status-qa);
+.markdown-section .status-badge-review,
+.sidebar-nav .status-badge-review {
+    color: var(--color-status-review);
+}
+
+.markdown-section .status-badge-testing,
+.sidebar-nav .status-badge-testing {
+    color: var(--color-status-testing);
+}
+
+.markdown-section .status-badge-tested,
+.sidebar-nav .status-badge-tested {
+    color: var(--color-status-tested);
 }
 
 /* Lines with many tags of one kind show one summary pill; its tags open on hover or focus. */
@@ -216,6 +234,24 @@ img {
 img[src*="simpl_automation_logo_inverse.png"] {
     border: none;
     border-radius: 0;
+}
+
+/* Click-to-zoom: content images open in a medium-zoom overlay. */
+.markdown-section img:not(.emoji):not([data-no-zoom]) {
+    cursor: zoom-in;
+}
+
+.markdown-section a img {
+    cursor: pointer;
+}
+
+/* Sit above the fixed Upcoming button (z-index: 100). */
+.medium-zoom-overlay {
+    z-index: 1000;
+}
+
+.medium-zoom-image--opened {
+    z-index: 1001;
 }
 
 .release-gate {
