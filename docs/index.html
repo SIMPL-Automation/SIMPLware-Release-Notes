@@ -267,6 +267,21 @@
                 });
             }
 
+            // The sidebar shows headings without their status markers; badges stay on the page itself.
+            function stripStatuses(root) {
+                root.querySelectorAll('em, .status-badge').forEach(function (el) {
+                    var isBadge = el.classList.contains('status-badge');
+                    if (!isBadge && (el.children.length || !STATUS_RE.test(el.textContent))) {
+                        return;
+                    }
+                    var next = el.nextSibling;
+                    if (next && next.nodeType === 3) {
+                        next.nodeValue = next.nodeValue.replace(/^\s+/, '');
+                    }
+                    el.parentNode.removeChild(el);
+                });
+            }
+
             function linkify(root) {
                 if (!root) {
                     return;
@@ -309,7 +324,7 @@
                 badgeStatuses(root);
                 var sidebar = document.querySelector('.sidebar-nav') || document.querySelector('.sidebar');
                 if (sidebar && sidebar !== root) {
-                    badgeStatuses(sidebar);
+                    stripStatuses(sidebar);
                 }
             }
 
