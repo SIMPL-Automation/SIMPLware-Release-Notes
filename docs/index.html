@@ -59,6 +59,11 @@
 
             function redirectToCoverIfLocked() {
                 if (isUnlocked()) {
+                    // Once unlocked, the cover (login) screen is never shown again this session.
+                    if (isCoverHash(window.location.hash)) {
+                        var target = window.location.pathname + window.location.search + TARGET_HASH;
+                        window.location.replace(target);
+                    }
                     return;
                 }
 
@@ -320,10 +325,26 @@
     <script>
         window.$docsify = {
             name: 'SIMPLware Release Notes',
+            nameLink: '#/README',
             repo: '',
             coverpage: true,
             onlyCover: true,
             plugins: [
+                function (hook, vm) {
+                    // The sidebar title goes to the top of the README, even when already on it.
+                    hook.mounted(function () {
+                        document.addEventListener('click', function (event) {
+                            if (!event.target.closest('.app-name-link')) {
+                                return;
+                            }
+                            var path = (window.location.hash || '').replace(/^#/, '').split('?')[0];
+                            if (path === '/README') {
+                                event.preventDefault();
+                                window.scrollTo(0, 0);
+                            }
+                        });
+                    });
+                },
                 function (hook, vm) {
                     hook.doneEach(function () {
                         window.SIMPL_TICKETS.linkify(
