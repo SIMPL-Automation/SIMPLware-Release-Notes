@@ -25,7 +25,7 @@ Run **batch robot firmware upgrades** from this new convenient robot commissioni
 - **Search Devices** finds every **robot and Wormhole** on the site network and lists each one's serial number, IP, firmware versions and battery
 
 ## ⏫ Level-ups
-### *(Testing)* 📊 Task failures at a glance [#8829]
+### *(Tested)* 📊 Task failures at a glance [#8829]
 The **Robot Tasks dashboard** now breaks down **Ant and Mantis task failures**!
 
 ![Robot Tasks task-failure tables](_media/screenshots/3.2.2/RobotTasksFailureTables.png)
