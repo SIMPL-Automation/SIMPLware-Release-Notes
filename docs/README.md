@@ -18,6 +18,18 @@
 2026.12.11
 </div>
 
+## 🔥 Hotfix v3.2.3.2 [#9788]
+<div class=h2Subtitle>
+2026.12.15
+</div>
+
+### 🪲 Bug fixes
+- *(In Dev)* The system no longer slows down when DPS stations look up which of their shelves are enabled [#9760] [#9789]
+
+### 🚀 Deployment notes
+- **Updated backend services:** DPS
+- **Downtime requirements:** NONE
+
 ## 🔥 Hotfix v3.2.3.1
 <div class=h2Subtitle>
 2026.12.15
