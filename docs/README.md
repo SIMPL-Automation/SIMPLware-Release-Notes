@@ -20,7 +20,7 @@
 
 ## 🔥 Hotfix v3.2.3.1
 <div class=h2Subtitle>
-2026.12.14
+2026.12.15
 </div>
 
 ### 🪲 Bug fixes
