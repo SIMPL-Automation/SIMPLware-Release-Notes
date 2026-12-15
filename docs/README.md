@@ -18,6 +18,18 @@
 2026.12.11
 </div>
 
+## 🔥 Hotfix v3.2.3.1
+<div class=h2Subtitle>
+2026.12.14
+</div>
+
+### 🪲 Bug fixes
+- *(Tested)* CTS now updates container tags much faster [#6576]
+
+### 🚀 Deployment notes
+- **Updated backend services:** CTS
+- **Downtime requirements:** NONE
+
 ## ✨ Shiny new stuff
 Sorry, just the shiny old stuff for now 〰️
 
