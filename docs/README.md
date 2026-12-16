@@ -18,13 +18,29 @@
 2026.12.11
 </div>
 
+## 🔥 Hotfix v3.2.3.3
+<div class=h2Subtitle>
+2026.12.16
+</div>
+
+### ⏫ Level-ups
+### 🐜 Ants reach aisles 6 and 7 in Locust Grove [#9778]
+Ants can now store, extract and deposit in **aisles 6 and 7**
+
+### 🪲 Bug fixes
+- In Locust Grove, Ants no longer stop at the tunnel 1 P&Ds in aisles 3 and 4, where they were hitting `DIFF_DRIVE_DM_CODE_LOST_FAULT` faults [#9786] [#9778]
+
+### 🚀 Deployment notes
+- **Updated backend services:** LM
+- **Downtime requirements:** 30 minutes with all Ants in Manual
+
 ## 🔥 Hotfix v3.2.3.2 [#9788]
 <div class=h2Subtitle>
 2026.12.15
 </div>
 
 ### 🪲 Bug fixes
-- *(In Dev)* The system no longer slows down when DPS stations look up which of their shelves are enabled [#9760] [#9789]
+- *(Tested)* The system no longer slows down when DPS stations look up which of their shelves are enabled [#9760] [#9789]
 
 ### 🚀 Deployment notes
 - **Updated backend services:** DPS
