@@ -12,7 +12,7 @@ Sorry, just the shiny old stuff for now 〰️
 
 ## ⏫ Level-ups
 ### *(To Do)* ⚡ Storage decisions get their own Redis [#9504]
-*(In Review)* Storage decisions now run on **their own Redis**, taking load off the **main Redis** so the **whole system** lags less! [#9722] [#9723] [#9724] [#9725] [#9726] [#9817]
+*(In Dev)* Storage decisions now run on **their own Redis**, taking load off the **main Redis** so the **whole system** lags less! [#9722] [#9723] [#9724] [#9725] [#9726] [#9817]
 
 ## 🪲 Bug fixes
 Nothing to see here 🙈
@@ -21,7 +21,7 @@ Nothing to see here 🙈
 No firmware updates required! ✅
 
 ## 🧪 Development improvements
-- *(In Dev)* The commissioning flush now clears Redis replicas too, so performance baseline reads no longer see leftover data [#9816]
+- *(In Review)* The commissioning flush now clears Redis replicas too, so performance baseline reads no longer see leftover data [#9816]
 
 ## 🚧 Known issues
 - Mantises can occasionally deposit a tote onto the wrong P&D shelf [#9150]
@@ -64,5 +64,5 @@ No firmware updates required! ✅
 - **Updated backend services:** MOM, SVS, TOM
 - **Database migrations:** NONE
 - **Helm configuration changes:**
-  - *(In Review)* Deploy the new redis-storage-orchestration chart first, then roll TOM, MOM and SVS with the storage orchestration Redis settings, following the 3.2.3 to 3.2.4 cutover runbook [#9723] [#9725] [#9726]
+  - *(Testing)* Deploy the new redis-storage-orchestration chart first, then roll TOM, MOM and SVS with the storage orchestration Redis settings, following the 3.2.3 to 3.2.4 cutover runbook [#9723] [#9725] [#9726]
 - **Downtime requirements:** TBD
