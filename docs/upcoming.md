@@ -12,7 +12,7 @@ Sorry, just the shiny old stuff for now 〰️
 
 ## ⏫ Level-ups
 ### *(To Do)* ⚡ Storage decisions get their own Redis [#9504]
-Storage decisions now run on **their own Redis**, taking load off the **main Redis** so the **whole system** lags less! [#9722] [#9723] [#9724] [#9725] [#9726] [#9817]
+*(In Review)* Storage decisions now run on **their own Redis**, taking load off the **main Redis** so the **whole system** lags less! [#9722] [#9723] [#9724] [#9725] [#9726] [#9817]
 
 ## 🪲 Bug fixes
 Nothing to see here 🙈
