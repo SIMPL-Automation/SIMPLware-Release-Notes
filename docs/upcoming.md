@@ -21,7 +21,7 @@ Nothing to see here 🙈
 No firmware updates required! ✅
 
 ## 🧪 Development improvements
-- *(In Review)* The commissioning flush now clears Redis replicas too, so performance baseline reads no longer see leftover data [#9816]
+- *(Testing)* The commissioning flush now clears Redis replicas too, so performance baseline reads no longer see leftover data [#9816]
 
 ## 🚧 Known issues
 - Mantises can occasionally deposit a tote onto the wrong P&D shelf [#9150]
