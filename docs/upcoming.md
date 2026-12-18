@@ -11,8 +11,8 @@ There's a new release that will be ready soon! These release notes are **incompl
 Sorry, just the shiny old stuff for now 〰️
 
 ## ⏫ Level-ups
-### *(To Do)* ⚡ Storage decisions get their own Redis [#9504]
-*(In Dev)* Storage decisions now run on **their own Redis**, taking load off the **main Redis** so the **whole system** lags less! [#9722] [#9723] [#9724] [#9725] [#9726] [#9817]
+### *(Tested)* ⚡ Storage decisions get their own Redis [#9504]
+Storage decisions now run on **their own Redis**, taking load off the **main Redis** so the **whole system** lags less! [#9850] [#9722] [#9723] [#9724] [#9725] [#9726] [#9817]
 
 ## 🪲 Bug fixes
 Nothing to see here 🙈
@@ -21,7 +21,8 @@ Nothing to see here 🙈
 No firmware updates required! ✅
 
 ## 🧪 Development improvements
-- *(Testing)* The commissioning flush now clears Redis replicas too, so performance baseline reads no longer see leftover data [#9816]
+- *(Tested)* The commissioning flush now clears Redis replicas too, so performance baseline reads no longer see leftover data [#9816]
+- *(Tested)* RMS now has dedicated startup resources and a 15-minute startup window at Locust Grove so pods no longer crash-loop after node upgrades [#9821]
 
 ## 🚧 Known issues
 - Mantises can occasionally deposit a tote onto the wrong P&D shelf [#9150]
@@ -56,6 +57,9 @@ No firmware updates required! ✅
 - An Ant's battery level can jump up or down when it connects to or leaves a charger [#8383]
 - Ants never show in "Moving" state [#7294]
 - Old robot logs aren't always cleaned up, so a robot's SD card can fill and stop saving new logs [#8995] [#9712]
+- Ants can keep delivering totes to a workstation after it has been turned off [#9836]
+- A Mantis can show as moving on a manual move from Flo to some DM codes without actually moving [#9840]
+- In Flo container search, narrowing a prefix that just listed containers can return no matches [#9846]
 
 ## 🚀 Deployment notes
 - **New robot firmware?** NO
@@ -64,5 +68,5 @@ No firmware updates required! ✅
 - **Updated backend services:** MOM, SVS, TOM
 - **Database migrations:** NONE
 - **Helm configuration changes:**
-  - *(Testing)* Deploy the new redis-storage-orchestration chart first, then roll TOM, MOM and SVS with the storage orchestration Redis settings, following the 3.2.3 to 3.2.4 cutover runbook [#9723] [#9725] [#9726]
-- **Downtime requirements:** TBD
+  - *(Tested)* Deploy the new redis-storage-orchestration chart first, then roll TOM, MOM and SVS with the storage orchestration Redis settings, following the 3.2.3 to 3.2.4 cutover runbook [#9723] [#9725] [#9726]
+- **Downtime requirements:** 30 minutes full system downtime due to RMS base chart changes for 3.3.0
