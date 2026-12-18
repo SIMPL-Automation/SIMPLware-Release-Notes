@@ -172,6 +172,29 @@
     color: var(--color-status-tested);
 }
 
+/* Release a Known issues fix is planned for, drawn before its status badge. */
+.markdown-section .planned-release-badge,
+.sidebar-nav .planned-release-badge {
+    min-width: 0;
+    color: var(--color-simpl-rain);
+}
+
+/* Bullet count on a Known issues title, drawn as a filled circle. */
+.markdown-section .known-issue-count {
+    box-sizing: border-box;
+    min-width: 2em;
+    width: 2em;
+    height: 2em;
+    margin: 0 0 0 0.45em;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--color-simpl-rain);
+    color: var(--color-simpl-night);
+    line-height: 2em;
+    text-align: center;
+}
+
 /* Lines with many tags of one kind show one summary pill; its tags open on hover or focus. */
 .markdown-section .ticket-group {
     position: relative;
@@ -297,4 +320,68 @@ img[src*="simpl_automation_logo_inverse.png"] {
 .release-gate-error {
     margin-top: 0.75rem;
     color: var(--color-simpl-rain);
+}
+/* Known issues: keep the first 5 bullets visible and animate the rest open.
+   The extra bullets are a second list inside a grid disclosure, so the bullets
+   and the text share one clip and animate together. */
+.markdown-section .known-issues-more {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s ease;
+}
+
+.markdown-section .known-issues-more.is-open {
+    grid-template-rows: 1fr;
+}
+
+.markdown-section .known-issues-more-inner {
+    overflow: hidden;
+    min-height: 0;
+}
+
+.markdown-section ul:has(+ .known-issues-more),
+.markdown-section ol:has(+ .known-issues-more) {
+    margin-bottom: 0;
+}
+
+.markdown-section .known-issues-rest {
+    margin-top: 0;
+    margin-bottom: 0.15em;
+}
+
+.markdown-section .known-issues-toggle {
+    display: inline-block;
+    margin: 0 0 0.2em;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--color-simpl-rain);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.markdown-section .known-issues-toggle:hover,
+.markdown-section .known-issues-toggle:focus-visible {
+    color: var(--color-simpl-sky);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .markdown-section .known-issues-more {
+        transition: none;
+    }
+}
+
+@media print {
+    .markdown-section .known-issues-more {
+        grid-template-rows: 1fr;
+    }
+
+    .markdown-section .known-issues-more-inner {
+        overflow: visible;
+    }
+
+    .markdown-section .known-issues-toggle {
+        display: none;
+    }
 }

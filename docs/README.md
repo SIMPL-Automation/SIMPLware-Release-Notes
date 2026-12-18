@@ -40,7 +40,7 @@ Ants can now store, extract and deposit in **aisles 6 and 7**
 </div>
 
 ### 🪲 Bug fixes
-- *(Tested)* The system no longer slows down when DPS stations look up which of their shelves are enabled [#9760] [#9789]
+- The system no longer slows down when DPS stations look up which of their shelves are enabled [#9760] [#9789]
 
 ### 🚀 Deployment notes
 - **Updated backend services:** DPS
@@ -52,7 +52,7 @@ Ants can now store, extract and deposit in **aisles 6 and 7**
 </div>
 
 ### 🪲 Bug fixes
-- *(Tested)* CTS now updates container tags much faster [#6576]
+- CTS now updates container tags much faster [#6576]
 
 ### 🚀 Deployment notes
 - **Updated backend services:** CTS
@@ -75,33 +75,33 @@ No firmware updates required! ✅
 Zippo 🔥
 
 ## 🚧 Known issues
+- *(3.3.0)* *(Tested)* Ants with totes can arrive at a full DPS and leave right away because empty Ants aren't brought to the station [#9375]
+- *(3.3.0)* *(Testing)* Flo's Extract on the Robot Detail screen accepts a shelf location instead of a tote ID, and the robot then pulls out the shelf itself [#8866]
+- *(3.3.0)* *(Testing)* A Mantis can stall on a P&D pickup when no storage tunnels are available for it [#9565]
+- *(3.3.0)* *(Testing)* After RVS starts, some Mantises can appear without bay assignments until statuses catch up [#8599]
+- *(3.3.0)* *(Testing)* The on-screen keyboard cannot be used during Flo Tote Induction [#7907]
+- *(3.3.0)* *(Testing)* Pressing Escape on the Flo Tote Induction screen does not return to the Workstation Detail screen when the tote label field has focus [#8342]
+- *(3.3.0)* *(Testing)* On the Flo Containers screen, when lots of filters are selected, there is no room on smaller screens for the tote cards [#7851]
+- *(3.3.0)* *(In Review)* Ants never show in "Moving" state [#7294]
+- *(3.3.0)* *(In Dev)* Totes can get stuck on P&Ds after a Mantis switches between the Tote Migration and Storage processes [#9644]
+- *(3.3.0)* *(In Dev)* On the Flo layout view, Mantis number badges can hide a robot's status color when zoomed out [#9483]
+- *(3.3.0)* *(In Dev)* Flo signs you out when your sign-in permission is removed or your PIN is reset [#9335] [#9336]
+- *(3.3.0)* *(To Do)* Mantises sometimes stop behind each other during a fire alarm, and Flo then asks to re-initialize them and shows no fire alarm status [#9478] [#9480] [#9481]
+- *(3.3.0)* *(To Do)* Some P&D levels and DPS shelves can't be enabled or disabled in Flo [#9508] [#9048]
+- *(3.3.0)* *(To Do)* Flo can keep showing a tote as blocked after it has moved, and then won't let you extract it [#9665]
+- *(3.3.0)* *(To Do)* Workstations sometimes show as Off on the Flo Workstation and Workstation Detail screens when Tote Induction is enabled [#7779]
+- *(3.3.0)* *(To Do)* The Flo Tote Detail screen doesn't show workstation tracking [#9484]
 - Mantises can occasionally deposit a tote onto the wrong P&D shelf [#9150]
 - Manual Mantis extraction doesn't always prompt you to remove the tote that's blocking it [#9342]
+- After converting multi-compartment totes to 1-compartment, empty 1-compartment totes often aren't brought to decant workstations [#8667]
 - Storage Offset Collection can set the Z offset to 0 on shelf 1 [#9502]
 - Robots with a 0% battery can't be initialized [#9143]
-- Flo's Extract on the Robot Detail screen accepts a shelf location instead of a tote ID, and the robot then pulls out the shelf itself [#8866]
-- Mantises sometimes stop behind each other during a fire alarm, and Flo then asks to re-initialize them and shows no fire alarm status [#9478] [#9480] [#9481]
 - Some robots can reboot after a Wormhole crash [#9155] [#9349] [#9418]
 - Robots can sometimes stay offline after a short 4G drop until they're power cycled [#8313] [#8199] [#8411]
 - Robots can still lose their 4G connection now and then [#9259] [#9420]
-- A Mantis can stall on a P&D pickup when no storage tunnels are available for it [#9565]
 - Ants can sometimes form 4-way gridlocks [#8109]
-- Totes can get stuck on P&Ds after a Mantis switches between the Tote Migration and Storage processes [#9644]
-- Ants with totes can arrive at a full DPS and leave right away because empty Ants aren't brought to the station [#9375]
-- After converting multi-compartment totes to 1-compartment, empty 1-compartment totes often aren't brought to decant workstations [#8667]
-- After RVS starts, some Mantises can appear without bay assignments until statuses catch up [#8599]
-- Some P&D levels and DPS shelves can't be enabled or disabled in Flo [#9508] [#9048]
-- Flo can keep showing a tote as blocked after it has moved, and then won't let you extract it [#9665]
-- On the Flo layout view, Mantis number badges can hide a robot's status color when zoomed out [#9483]
-- Flo signs you out when your sign-in permission is removed or your PIN is reset [#9335] [#9336]
-- Workstations sometimes show as Off on the Flo Workstation and Workstation Detail screens when Tote Induction is enabled [#7779]
-- The on-screen keyboard cannot be used during Flo Tote Induction [#7907]
-- Pressing Escape on the Flo Tote Induction screen does not return to the Workstation Detail screen when the tote label field has focus [#8342]
-- On the Flo Containers screen, when lots of filters are selected, there is no room on smaller screens for the tote cards [#7851]
-- The Flo Tote Detail screen doesn't show workstation tracking [#9484]
 - CTS sometimes takes a long time to update container tags, so a Mantis can retry the same failed extract several times before the tote is marked inaccessible [#6576] [#9691]
 - An Ant's battery level can jump up or down when it connects to or leaves a charger [#8383]
-- Ants never show in "Moving" state [#7294]
 - Old robot logs aren't always cleaned up, so a robot's SD card can fill and stop saving new logs [#8995] [#9712]
 
 ## 🚀 Deployment notes
@@ -236,7 +236,7 @@ Teleport a tote to **its own spot** in Flo to **rotate it in place**!
 - Signing in to Flo with Microsoft for the first time no longer times out after clearing the cache [#9332]
 - Marking a tunnel accessible in Flo now takes effect right away instead of timing out after about two minutes [#9297] [#9341]
 - After moving a Mantis to a DM code in Flo, more moves from the Robot Detail screen go through without leaving and reopening it [#9348]
-- Blocked totes and shelves in Flo show "Blocked by" again, and a manual Mantis extract asks to remove the blocking tote first [#9343] [#9347]
+- Blocked totes and shelves in Flo show "Blocked by" again, and a manual Mantis extract asks to remove the blocking tote first [#9342] [#9343] [#9347]
 - Container search in Flo now shows only the container you searched for, in number order [#9340]
 - Workstation cards on the Workstations screen now show how full each workstation is, use the same red icons as the Workstation Detail screen, and open into it smoothly [#9195]
 - The Demand Detail screen now counts Unconstrained and Constrained by demand type like its other counts, and tapping the workstation name opens the Workstation Detail screen [#9195] [#9194]
@@ -289,6 +289,18 @@ No firmware updates required! ✅
 <div class=h1Subtitle>
 2026.11.11
 </div>
+
+## 🔥 Hotfix v3.2.0.5
+<div class=h2Subtitle>
+2026.11.17
+</div>
+
+### 🪲 Bug fixes
+- Mantises no longer deposit a tote onto the wrong P&D shelf [#9150] [#9247]
+
+### 🚀 Deployment notes
+- **Updated backend services:** CRS, MOM
+- **Downtime requirements:** NONE
 
 ## 🔥 Hotfix v3.2.0.4 [#9199]
 <div class=h2Subtitle>

@@ -250,6 +250,10 @@ async function isolateReleaseSection(page, version) {
     window.SIMPL_TICKETS.linkify(root);
     // The site collapses long tag lists into a hover pill; a PDF can't hover, so show every tag.
     window.SIMPL_TICKETS.expandTagGroups(root);
+    // The site shows only the first 5 known issues; a PDF should include the full list.
+    if (window.SIMPL_TICKETS.expandKnownIssues) {
+        window.SIMPL_TICKETS.expandKnownIssues(root);
+    }
 
     return {
       ok: true,

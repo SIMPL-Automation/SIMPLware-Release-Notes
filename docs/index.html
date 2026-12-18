@@ -247,8 +247,29 @@
                 'In QA': 'Testing',
             };
             var STATUS_RE = /^\s*\((To Do|In Dev|In Review|Testing|Tested|In QA)\)\s*$/;
+            // Planned-fix release on a Known issues line, written as *(3.3.0)*.
+            var RELEASE_RE = /^\s*\((\d+\.\d+\.\d+(?:\.\d+)?)\)\s*$/;
+
+            function badgePlannedReleases(root) {
+                root.querySelectorAll('em').forEach(function (em) {
+                    var match = RELEASE_RE.exec(em.textContent);
+                    if (!match || em.children.length) {
+                        return;
+                    }
+                    var badge = (root.ownerDocument || document).createElement('span');
+                    badge.className = 'status-badge planned-release-badge';
+                    badge.textContent = match[1];
+                    badge.setAttribute('title', 'Fix planned for ' + match[1]);
+                    em.parentNode.replaceChild(badge, em);
+                    var next = badge.nextSibling;
+                    if (next && next.nodeType === 3) {
+                        next.nodeValue = next.nodeValue.replace(/^\s+/, '');
+                    }
+                });
+            }
 
             function badgeStatuses(root) {
+                badgePlannedReleases(root);
                 root.querySelectorAll('em').forEach(function (em) {
                     var match = STATUS_RE.exec(em.textContent);
                     if (!match || em.children.length) {
@@ -271,7 +292,7 @@
             function stripStatuses(root) {
                 root.querySelectorAll('em, .status-badge').forEach(function (el) {
                     var isBadge = el.classList.contains('status-badge');
-                    if (!isBadge && (el.children.length || !STATUS_RE.test(el.textContent))) {
+                    if (!isBadge && (el.children.length || (!STATUS_RE.test(el.textContent) && !RELEASE_RE.test(el.textContent)))) {
                         return;
                     }
                     var next = el.nextSibling;
@@ -279,6 +300,137 @@
                         next.nodeValue = next.nodeValue.replace(/^\s+/, '');
                     }
                     el.parentNode.removeChild(el);
+                });
+            }
+
+            // Count of bullets in each Known issues section, drawn as a badge on that title.
+            // Counts list items, not ticket ids. A Ghost town section counts as 0.
+            function badgeKnownIssueCounts(root) {
+                if (!root) {
+                    return;
+                }
+                var doc = root.ownerDocument || document;
+                root.querySelectorAll('h2').forEach(function (heading) {
+                    if (!/Known issues/.test(heading.textContent) || heading.querySelector('.known-issue-count')) {
+                        return;
+                    }
+                    var count = 0;
+                    var el = heading.nextElementSibling;
+                    while (el && el.tagName !== 'H1' && el.tagName !== 'H2') {
+                        if (el.tagName === 'UL' || el.tagName === 'OL') {
+                            count += el.querySelectorAll(':scope > li').length;
+                        }
+                        el = el.nextElementSibling;
+                    }
+                    var badge = doc.createElement('span');
+                    badge.className = 'status-badge known-issue-count';
+                    badge.textContent = String(count);
+                    badge.setAttribute('aria-label', count + (count === 1 ? ' known issue' : ' known issues'));
+                    heading.appendChild(doc.createTextNode(' '));
+                    heading.appendChild(badge);
+                });
+            }
+
+            function stripKnownIssueCounts(root) {
+                if (!root) {
+                    return;
+                }
+                root.querySelectorAll('.known-issue-count').forEach(function (badge) {
+                    var prev = badge.previousSibling;
+                    if (prev && prev.nodeType === 3) {
+                        prev.nodeValue = prev.nodeValue.replace(/\s+$/, '');
+                    }
+                    badge.parentNode.removeChild(badge);
+                });
+            }
+
+
+            // Show the first 5 Known issues bullets, and tuck the rest behind Show more.
+            // The extra bullets move into a second list of the same kind, inside a
+            // disclosure panel. The panel animates with CSS grid rows, so the bullets
+            // and the text open and close together. No control when there are 5 or fewer.
+            function collapseKnownIssues(root) {
+                if (!root) {
+                    return;
+                }
+                var doc = root.ownerDocument || document;
+                root.querySelectorAll('h2').forEach(function (heading) {
+                    if (!/Known issues/.test(heading.textContent) || heading.dataset.knownIssuesCollapse === '1') {
+                        return;
+                    }
+                    heading.dataset.knownIssuesCollapse = '1';
+
+                    var lists = [];
+                    var items = [];
+                    var el = heading.nextElementSibling;
+                    while (el && el.tagName !== 'H1' && el.tagName !== 'H2') {
+                        if (el.tagName === 'UL' || el.tagName === 'OL') {
+                            lists.push(el);
+                            Array.prototype.forEach.call(el.children, function (child) {
+                                if (child.tagName === 'LI') {
+                                    items.push(child);
+                                }
+                            });
+                        }
+                        el = el.nextElementSibling;
+                    }
+                    if (items.length <= 5 || lists.length === 0) {
+                        return;
+                    }
+
+                    var list = lists[0];
+                    var extra = items.slice(5);
+                    var rest = doc.createElement(list.tagName);
+                    rest.className = 'known-issues-rest';
+                    if (list.tagName === 'OL') {
+                        rest.setAttribute('start', '6');
+                    }
+                    extra.forEach(function (item) {
+                        rest.appendChild(item);
+                    });
+
+                    var panel = doc.createElement('div');
+                    panel.className = 'known-issues-more';
+                    var inner = doc.createElement('div');
+                    inner.className = 'known-issues-more-inner';
+                    inner.appendChild(rest);
+                    panel.appendChild(inner);
+                    panel.inert = true;
+                    list.parentNode.insertBefore(panel, list.nextSibling);
+
+                    var button = doc.createElement('button');
+                    button.type = 'button';
+                    button.className = 'known-issues-toggle';
+                    button.textContent = 'Show more';
+                    button.setAttribute('aria-expanded', 'false');
+                    button.addEventListener('click', function () {
+                        var open = button.getAttribute('aria-expanded') !== 'true';
+                        button.setAttribute('aria-expanded', open ? 'true' : 'false');
+                        button.textContent = open ? 'Show less' : 'Show more';
+                        panel.classList.toggle('is-open', open);
+                        panel.inert = !open;
+                    });
+                    panel.parentNode.insertBefore(button, panel.nextSibling);
+                });
+            }
+
+            // Puts every Known issues bullet back in view, for PDF export.
+            function expandKnownIssues(root) {
+                if (!root) {
+                    return;
+                }
+                root.querySelectorAll('.known-issues-more').forEach(function (panel) {
+                    var rest = panel.querySelector('.known-issues-rest');
+                    var list = panel.previousElementSibling;
+                    if (rest && list && (list.tagName === 'UL' || list.tagName === 'OL')) {
+                        while (rest.firstChild) {
+                            list.appendChild(rest.firstChild);
+                        }
+                    }
+                    panel.parentNode.removeChild(panel);
+                });
+                root.querySelectorAll('.known-issues-toggle').forEach(function (button) {
+                    button.parentNode.removeChild(button);
                 });
             }
 
@@ -322,9 +474,14 @@
 
                 groupTags(root);
                 badgeStatuses(root);
+                badgeKnownIssueCounts(root);
+                collapseKnownIssues(root);
                 var sidebar = document.querySelector('.sidebar-nav') || document.querySelector('.sidebar');
                 if (sidebar && sidebar !== root) {
                     stripStatuses(sidebar);
+                    stripKnownIssueCounts(sidebar);
+                } else {
+                    stripKnownIssueCounts(root.querySelector('.sidebar-nav') || root.querySelector('.sidebar'));
                 }
             }
 
@@ -333,6 +490,7 @@
                 createTag: createTag,
                 linkify: linkify,
                 expandTagGroups: expandTagGroups,
+                expandKnownIssues: expandKnownIssues,
             };
         })();
     </script>
