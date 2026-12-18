@@ -91,8 +91,6 @@ Zippo 🔥
 - *(3.3.0)* *(To Do)* Flo can keep showing a tote as blocked after it has moved, and then won't let you extract it [#9665]
 - *(3.3.0)* *(To Do)* Workstations sometimes show as Off on the Flo Workstation and Workstation Detail screens when Tote Induction is enabled [#7779]
 - *(3.3.0)* *(To Do)* The Flo Tote Detail screen doesn't show workstation tracking [#9484]
-- Mantises can occasionally deposit a tote onto the wrong P&D shelf [#9150]
-- Manual Mantis extraction doesn't always prompt you to remove the tote that's blocking it [#9342]
 - After converting multi-compartment totes to 1-compartment, empty 1-compartment totes often aren't brought to decant workstations [#8667]
 - Storage Offset Collection can set the Z offset to 0 on shelf 1 [#9502]
 - Robots with a 0% battery can't be initialized [#9143]
@@ -159,8 +157,6 @@ No firmware updates required! ✅
 - Microsoft-managed AKS Arc pods no longer page the team when they run out of memory [#9505]
 
 ## 🚧 Known issues
-- Mantises can occasionally deposit a tote onto the wrong P&D shelf [#9150]
-- Manual Mantis extraction doesn't always prompt you to remove the tote that's blocking it [#9342]
 - Storage Offset Collection can set the Z offset to 0 on shelf 1 [#9502]
 - Robots with a 0% battery can't be initialized [#9143]
 - Flo Verify can show tote information that's out of sync [#9296]

@@ -48,8 +48,6 @@ No firmware updates required! ✅
 - *(3.3.0)* *(To Do)* Ants can keep delivering totes to a workstation after it has been turned off [#9836]
 - *(3.3.0)* *(To Do)* A Mantis can show as moving on a manual move from Flo to some DM codes without actually moving [#9840]
 - *(3.3.0)* *(To Do)* In Flo container search, narrowing a prefix that just listed containers can return no matches [#9846]
-- Mantises can occasionally deposit a tote onto the wrong P&D shelf [#9150]
-- Manual Mantis extraction doesn't always prompt you to remove the tote that's blocking it [#9342]
 - After converting multi-compartment totes to 1-compartment, empty 1-compartment totes often aren't brought to decant workstations [#8667]
 - Storage Offset Collection can set the Z offset to 0 on shelf 1 [#9502]
 - Robots with a 0% battery can't be initialized [#9143]
