@@ -36,6 +36,7 @@ No firmware updates required! ✅
 - RMS now has dedicated startup resources and a 15-minute startup window at Locust Grove so pods no longer crash-loop after node upgrades [#9821]
 
 ## 🚧 Known issues
+- *(3.2.4.1)* *(In Review)* The whole system can slow down for a moment when Mantis tasks start at large sites [#9801]
 - *(3.3.0)* *(Tested)* Ants with totes can arrive at a full DPS and leave right away because empty Ants aren't brought to the station [#9375]
 - *(3.3.0)* *(Testing)* Flo's Extract on the Robot Detail screen accepts a shelf location instead of a tote ID, and the robot then pulls out the shelf itself [#8866]
 - *(3.3.0)* *(Testing)* A Mantis can stall on a P&D pickup when no storage tunnels are available for it [#9565]
@@ -43,11 +44,10 @@ No firmware updates required! ✅
 - *(3.3.0)* *(Testing)* The on-screen keyboard cannot be used during Flo Tote Induction [#7907]
 - *(3.3.0)* *(Testing)* Pressing Escape on the Flo Tote Induction screen does not return to the Workstation Detail screen when the tote label field has focus [#8342]
 - *(3.3.0)* *(Testing)* On the Flo Containers screen, when lots of filters are selected, there is no room on smaller screens for the tote cards [#7851]
-- *(3.3.0)* *(In Review)* The whole system can slow down for a moment when Mantis tasks start at large sites [#9801]
+- *(3.3.0)* *(Testing)* On the Flo layout view, Mantis number badges can hide a robot's status color when zoomed out [#9483]
 - *(3.3.0)* *(In Review)* Ants never show in "Moving" state [#7294]
 - *(3.3.0)* *(In Dev)* An Ant leaving storage for a workstation can stop at the front of the workstation queue and never enter it until someone clears it manually [#9737]
 - *(3.3.0)* *(In Dev)* Totes can get stuck on P&Ds after a Mantis switches between the Tote Migration and Storage processes [#9644]
-- *(3.3.0)* *(In Dev)* On the Flo layout view, Mantis number badges can hide a robot's status color when zoomed out [#9483]
 - *(3.3.0)* *(In Dev)* Flo signs you out when your sign-in permission is removed or your PIN is reset [#9335] [#9336]
 - *(3.3.0)* *(To Do)* Mantises sometimes stop behind each other during a fire alarm, and Flo then asks to re-initialize them and shows no fire alarm status [#9478] [#9480] [#9481]
 - *(3.3.0)* *(To Do)* Mantises that can't use any of their P&Ds sit in Rest, and Flo gives no warning or reason [#9200]
