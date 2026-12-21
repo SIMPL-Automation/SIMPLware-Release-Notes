@@ -526,7 +526,8 @@
                     });
                 },
                 function (hook, vm) {
-                    var RELEASE_HEADER_RE = /^#\s+v\d+\.\d+\.\d+\b/m;
+                    // A drafted release (# vX.Y.Z) or an unreleased hotfix (## 🔥 Hotfix vX.Y.Z.N).
+                    var RELEASE_HEADER_RE = /^#{1,2}\s+(?:🔥\s+Hotfix\s+)?v\d+\.\d+\.\d+(?:\.\d+)?\b/m;
                     var BTN_ID = 'upcoming-release-btn';
                     var hasUpcoming = null;
                     var fetchPromise = null;
