@@ -36,7 +36,7 @@ No firmware updates required! ✅
 - RMS now has dedicated startup resources and a 15-minute startup window at Locust Grove so pods no longer crash-loop after node upgrades [#9821]
 
 ## 🚧 Known issues
-- *(3.2.4.1)* *(In Review)* The whole system can slow down for a moment when Mantis tasks start at large sites [#9801]
+- *(3.2.4.1)* *(Testing)* The whole system can slow down for a moment when Mantis tasks start at large sites [#9801]
 - *(3.3.0)* *(Tested)* Ants with totes can arrive at a full DPS and leave right away because empty Ants aren't brought to the station [#9375]
 - *(3.3.0)* *(Testing)* Flo's Extract on the Robot Detail screen accepts a shelf location instead of a tote ID, and the robot then pulls out the shelf itself [#8866]
 - *(3.3.0)* *(Testing)* A Mantis can stall on a P&D pickup when no storage tunnels are available for it [#9565]
