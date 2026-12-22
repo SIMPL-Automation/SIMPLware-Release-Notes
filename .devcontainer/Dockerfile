@@ -16,6 +16,10 @@ USER root
 # Prerequisites
 RUN apt update && apt install -y curl git yq vim lsof procps ca-certificates nodejs npm
 
+# Import certificates from the directory configured as the "certs" build context.
+COPY --from=certs ./ /usr/local/share/ca-certificates/
+RUN update-ca-certificates
+
 # Docsify CLI (local docs site: docsify serve)
 RUN npm install -g docsify-cli
 

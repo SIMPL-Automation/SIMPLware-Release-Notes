@@ -1,1 +1,6 @@
 .zsh_history
+
+.env
+
+.devcontainer/certs/*
+!.devcontainer/certs/.gitkeep

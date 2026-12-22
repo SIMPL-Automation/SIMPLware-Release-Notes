@@ -3,7 +3,11 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      additional_contexts:
+        certs: ${DEVCONTAINER_CERTS_PATH:-./certs}
     hostname: simplware-release-notes
     container_name: simplware-release-notes
     volumes:
       - ..:/home/dev/workspace:cached
+    environment:
+      - NODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-certificates.crt
