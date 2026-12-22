@@ -8,7 +8,7 @@ There's a new release that will be ready soon! These release notes are **incompl
 </div>
 
 ### 🪲 Bug fixes
-- *(In Review)* A Mantis that retries a failed repositioning move during an extract no longer reports the extract as failed when it physically succeeded, so the tote's location now updates to the Mantis and the Mantis no longer keeps failing after auto-clear [#9900] [#9911]
+- *(Testing)* A Mantis that retries a failed repositioning move during an extract no longer reports the extract as failed when it physically succeeded, so the tote's location now updates to the Mantis and the Mantis no longer keeps failing after auto-clear [#9900] [#9911]
 
 ### 🚀 Deployment notes
 - **Updated backend services:** RMS
