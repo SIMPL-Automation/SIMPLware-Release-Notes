@@ -53,6 +53,7 @@ No firmware updates required! ✅
 
 ## 🚧 Known issues
 - *(3.3.0)* *(Tested)* Ants with totes can arrive at a full DPS and leave right away because empty Ants aren't brought to the station [#9375]
+- *(3.3.0)* *(Tested)* Mantises can stay faulted after a failed extract or deposit, even when auto-clear is set up for Mantises, until someone clears them [#9893] [#9901]
 - *(3.3.0)* *(Testing)* Flo's Extract on the Robot Detail screen accepts a shelf location instead of a tote ID, and the robot then pulls out the shelf itself [#8866]
 - *(3.3.0)* *(Testing)* After RVS starts, some Mantises can appear without bay assignments until statuses catch up [#8599]
 - *(3.3.0)* *(Testing)* The on-screen keyboard cannot be used during Flo Tote Induction [#7907]
@@ -61,12 +62,11 @@ No firmware updates required! ✅
 - *(3.3.0)* *(Testing)* On the Flo layout view, Mantis number badges can hide a robot's status color when zoomed out [#9483]
 - *(3.3.0)* *(Testing)* Flo signs you out when your sign-in permission is removed or your PIN is reset [#9335] [#9336]
 - *(3.3.0)* *(In Review)* Ants never show in "Moving" state [#7294]
+- *(3.3.0)* *(In Review)* Totes can get stuck on P&Ds after a Mantis switches between the Tote Migration and Storage processes [#9644]
 - *(3.3.0)* *(In Dev)* A Mantis can sit idle for hours after its P&D extract is cancelled, even when there is work waiting [#9859] [#9860]
 - *(3.3.0)* *(In Dev)* A Mantis can stall on a P&D pickup when no storage tunnels are available for it [#9565]
-- *(3.3.0)* *(In Dev)* Mantises can stay faulted after a failed extract or deposit, even when auto-clear is set up for Mantises, until someone clears them [#9893] [#9901]
 - *(3.3.0)* *(In Dev)* Storage Offset Collection can set the Z offset to 0 on shelf 1 [#9502]
 - *(3.3.0)* *(In Dev)* An Ant leaving storage for a workstation can stop at the front of the workstation queue and never enter it until someone clears it manually [#9737]
-- *(3.3.0)* *(In Dev)* Totes can get stuck on P&Ds after a Mantis switches between the Tote Migration and Storage processes [#9644]
 - *(3.3.0)* *(To Do)* After RES restarts, robots can hit reservation errors, old reservations can get stuck, and totes Mantises already deposited can still show as on the Mantis, which can bring the site down [#9877] [#9882] [#9887]
 - *(3.3.0)* *(To Do)* Mantises sometimes stop behind each other during a fire alarm, and Flo then asks to re-initialize them and shows no fire alarm status [#9478] [#9480] [#9481]
 - *(3.3.0)* *(To Do)* Ants that briefly go offline when dismissed from a workstation can stay stranded there and stall the workstation queue until an operator manually clears them [#9922] [#9925]
