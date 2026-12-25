@@ -72,6 +72,8 @@ No firmware updates required! ✅
 - *(3.3.0)* *(To Do)* Mantises sometimes stop behind each other during a fire alarm, and Flo then asks to re-initialize them and shows no fire alarm status [#9478] [#9480] [#9481]
 - *(3.3.0)* *(To Do)* Ants that briefly go offline when dismissed from a workstation can stay stranded there and stall the workstation queue until an operator manually clears them [#9922] [#9925]
 - *(3.3.0)* *(To Do)* A loaded Mantis carrying a tote from a P&D can sit idle until manually cleared if its deposit options fall outside its assigned bays, such as after a bay-assignment change [#10085] [#10086]
+- *(3.3.0)* *(To Do)* Loaded Mantises can receive duplicate extract tasks and stall idle until manually cleared [#10106] [#10107]
+- *(3.3.0)* *(To Do)* Pairs of Mantises on the same aisle can oscillate endlessly near the aisle end when displacing each other until manually cleared [#10108] [#10109]
 - *(3.3.0)* *(To Do)* Mantises that can't use any of their P&Ds sit in Rest, and Flo gives no warning or reason [#9200]
 - *(3.3.0)* *(To Do)* Ants finishing into a workstation can stall at the entrance after a burst of workstation shutdowns until someone clears them [#9896]
 - *(3.3.0)* *(To Do)* Totes tagged to be excluded, such as with a quarantine tag, can still be chosen for product pack and container demands when they were tagged after ranking [#9076]
