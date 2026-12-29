@@ -64,9 +64,9 @@ No firmware updates required! ✅
 - RMS now has dedicated startup resources and a 15-minute startup window at Locust Grove so pods no longer crash-loop after node upgrades [#9821]
 
 ## 🚧 Known issues
+- *(3.2.4.3)* *(Tested)* A loaded Mantis carrying a tote from a P&D can sit idle until manually cleared if its deposit options fall outside its assigned bays, such as after a bay-assignment change [#10085] [#10086]
+- *(3.2.4.3)* *(Tested)* Loaded Mantises can receive duplicate extract tasks and stall idle until manually cleared [#10106] [#10107]
 - *(3.2.4.3)* *(Testing)* A Mantis can sit idle for hours after its P&D extract is cancelled, even when there is work waiting [#9859] [#9860]
-- *(3.2.4.3)* *(Testing)* A loaded Mantis carrying a tote from a P&D can sit idle until manually cleared if its deposit options fall outside its assigned bays, such as after a bay-assignment change [#10085] [#10086]
-- *(3.2.4.3)* *(Testing)* Loaded Mantises can receive duplicate extract tasks and stall idle until manually cleared [#10106] [#10107]
 - *(3.3.0)* *(Tested)* Ants with totes can arrive at a full DPS and leave right away because empty Ants aren't brought to the station [#9375]
 - *(3.3.0)* *(Tested)* Mantises can stay faulted after a failed extract or deposit, even when auto-clear is set up for Mantises, until someone clears them [#9893] [#9901]
 - *(3.3.0)* *(Testing)* Flo's Extract on the Robot Detail screen accepts a shelf location instead of a tote ID, and the robot then pulls out the shelf itself [#8866]
