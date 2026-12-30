@@ -78,7 +78,7 @@ No firmware updates required! ✅
 - *(3.3.0)* *(Testing)* Flo signs you out when your sign-in permission is removed or your PIN is reset [#9335] [#9336]
 - *(3.3.0)* *(Testing)* Storage Offset Collection can set the Z offset to 0 on shelf 1 [#9502]
 - *(3.3.0)* *(Testing)* Totes can get stuck on P&Ds after a Mantis switches between the Tote Migration and Storage processes [#9644]
-- *(3.3.0)* *(In Review)* Ants can keep delivering totes to a workstation after it has been turned off [#9836]
+- *(3.3.0)* *(Testing)* Ants can keep delivering totes to a workstation after it has been turned off [#9836]
 - *(3.3.0)* *(In Review)* Ants never show in "Moving" state [#7294]
 - *(3.3.0)* *(In Review)* Ants finishing into a workstation can stall at the entrance after a burst of workstation shutdowns until someone clears them [#9896]
 - *(3.3.0)* *(In Dev)* Ants can keep being sent to pick up a tote from a P&D drop shelf they can't leave, so the pickup fails over and over and each Ant has to be cleared by hand until a Mantis moves the tote [#10331] [#10332]
