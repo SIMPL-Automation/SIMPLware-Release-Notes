@@ -18,6 +18,20 @@
 2026.12.18
 </div>
 
+## 🔥 Hotfix v3.2.4.3 [#10206]
+<div class=h2Subtitle>
+2026.12.30
+</div>
+
+### 🪲 Bug fixes
+- Loaded Mantises no longer receive duplicate extract tasks and stall idle, and a Mantis left stuck by a duplicate task now stores its tote and resumes work without a manual clear [#10106] [#10107]
+- A loaded Mantis that picked up a tote from a P&D now stores it on an open shelf in its own bays when none of its suggested storage locations are in those bays, instead of sitting idle until manually cleared [#10085] [#10086]
+- Mantises now recover on their own and take new work when a P&D extract is cancelled or fails before pickup, or when the reserved tote is blocked, instead of sitting idle until manually cleared [#9859] [#9860]
+
+### 🚀 Deployment notes
+- **Updated backend services:** MOM
+- **Downtime requirements:** NONE
+
 ## 🔥 Hotfix v3.2.4.2 [#9913]
 <div class=h2Subtitle>
 2026.12.22
@@ -64,9 +78,6 @@ No firmware updates required! ✅
 - RMS now has dedicated startup resources and a 15-minute startup window at Locust Grove so pods no longer crash-loop after node upgrades [#9821]
 
 ## 🚧 Known issues
-- *(3.2.4.3)* *(Tested)* A loaded Mantis carrying a tote from a P&D can sit idle until manually cleared if its deposit options fall outside its assigned bays, such as after a bay-assignment change [#10085] [#10086]
-- *(3.2.4.3)* *(Tested)* Loaded Mantises can receive duplicate extract tasks and stall idle until manually cleared [#10106] [#10107]
-- *(3.2.4.3)* *(Testing)* A Mantis can sit idle for hours after its P&D extract is cancelled, even when there is work waiting [#9859] [#9860]
 - *(3.3.0)* *(Tested)* Ants with totes can arrive at a full DPS and leave right away because empty Ants aren't brought to the station [#9375]
 - *(3.3.0)* *(Tested)* Mantises can stay faulted after a failed extract or deposit, even when auto-clear is set up for Mantises, until someone clears them [#9893] [#9901]
 - *(3.3.0)* *(Testing)* Flo's Extract on the Robot Detail screen accepts a shelf location instead of a tote ID, and the robot then pulls out the shelf itself [#8866]
