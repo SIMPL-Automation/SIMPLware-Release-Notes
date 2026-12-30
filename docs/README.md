@@ -80,6 +80,7 @@ No firmware updates required! ✅
 - *(3.3.0)* *(Testing)* Totes can get stuck on P&Ds after a Mantis switches between the Tote Migration and Storage processes [#9644]
 - *(3.3.0)* *(In Review)* Ants can keep delivering totes to a workstation after it has been turned off [#9836]
 - *(3.3.0)* *(In Review)* Ants never show in "Moving" state [#7294]
+- *(3.3.0)* *(In Dev)* Ants can keep being sent to pick up a tote from a P&D drop shelf they can't leave, so the pickup fails over and over and each Ant has to be cleared by hand until a Mantis moves the tote [#10331] [#10332]
 - *(3.3.0)* *(In Dev)* A Mantis can stall on a P&D pickup when no storage tunnels are available for it [#9565]
 - *(3.3.0)* *(In Dev)* An Ant leaving storage for a workstation can stop at the front of the workstation queue and never enter it until someone clears it manually [#9737]
 - *(3.3.0)* *(In Dev)* Ants finishing into a workstation can stall at the entrance after a burst of workstation shutdowns until someone clears them [#9896]
