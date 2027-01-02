@@ -11,7 +11,7 @@ There's a new release that will be ready soon! These release notes are **incompl
 ### *(Tested)* 🏋️ GTP pre-lift [#9182]
 Ants now **raise their next tote while waiting on deck**, cutting wait time between picks at GTP workstations!
 
-- *(Tested)* GAS now manages the GTP workstation queue and runs the **on-deck pre-lift sequence** at a configurable lift height, retiring the legacy RQS service and queue mode [#9608] [#9609] [#9610] [#9612] [#9613] [#9838]
+- GAS now manages the GTP workstation queue and runs the **on-deck pre-lift sequence** at a configurable lift height, retiring the legacy RQS service and queue mode [#9608] [#9609] [#9610] [#9612] [#9613] [#9838]
 
 ### *(Tested)* 🚧 Smarter Safety Zone routing [#8873] [#8681]
 Ants planning new routes now **favor paths that avoid locked Safety Zones**, so fewer get stuck waiting on one!
@@ -21,9 +21,9 @@ Ants planning new routes now **favor paths that avoid locked Safety Zones**, so 
 ### *(In Review)* 🎫 Support tickets in Flo [#9010]
 Flo now has a built-in **Support tickets** workflow that captures screens, attaches diagnostics, and syncs directly with SIMPL's support desks!
 
-- *(In Review)* Open **Support tickets** in Flo and start a new ticket to pick what it is about, see existing open tickets for those objects, and dock the form as a **strip** while you capture or record other Flo screens, attach photos or recordings, and include device logs [#10140] [#10143]
+- Open **Support tickets** in Flo and start a new ticket to pick what it is about, see existing open tickets for those objects, and dock the form as a **strip** while you capture or record other Flo screens, attach photos or recordings, and include device logs [#10140] [#10143]
 <!-- ![New support ticket form docked as a strip in Flo](_media/screenshots/3.3.0/SupportTicketFormStrip.png) -->
-- *(In Review)* Search across the site for support tickets, **follow tickets**, open attachments, and see whether each support desk (**Zendesk**, **Azure DevOps**, or **IBM Maximo**) received your ticket and any updates made there [#9380] [#10141] [#10142] [#10144] [#10145] [#10146]
+- Search across the site for support tickets, **follow tickets**, open attachments, and see whether each support desk (**Zendesk**, **Azure DevOps**, or **IBM Maximo**) received your ticket and any updates made there [#9380] [#10141] [#10142] [#10144] [#10145] [#10146]
 <!-- ![Support ticket detail with attachments and desk status in Flo](_media/screenshots/3.3.0/SupportTicketDetail.png) -->
 
 ### *(Testing)* ⏱️ Auto-dismiss in Flo [#7565]
@@ -39,16 +39,16 @@ Flo has a new **Auto-dismiss** card that sends Ants on from a GTP workstation on
 ### *(To Do)* 📋 About robot in Flo [#7631]
 Flo has a new **About robot** screen that shows each robot's configuration, hardware and firmware at a glance!
 
-- *(To Do)* Open a robot's detail in Flo and go to **About** to see its **configuration**, **factsheet** (hardware and firmware) and **log streaming status**, all read-only [#7426] [#8346] [#9832] [#9833] [#9997]
+- Open a robot's detail in Flo and go to **About** to see its **configuration**, **factsheet** (hardware and firmware) and **log streaming status**, all read-only [#7426] [#8346] [#9832] [#9833] [#9997]
 <!-- ![About robot screen](_media/screenshots/3.3.0/AboutRobot.png) -->
 - Filter the **robot list** by **firmware version** to find every robot running a given version
 <!-- ![Robot list filtered by firmware version](_media/screenshots/3.3.0/RobotFirmwareVersionFilter.png) -->
 
-### *(Testing)* 🧭 Jump to node in Flo [#9583]
+### *(In Dev)* 🧭 Jump to node in Flo [#9583]
 Type a node label, **scan a DM code**, or enter coordinates in Flo, and the layout jumps to and centers that spot!
 
 <!-- ![Jump to node search on the Flo layout](_media/screenshots/3.3.0/JumpToNode.png) -->
-- *(In Dev)* On the **Flo layout**, tap the **Jump to coordinate** button and enter an **X and Y coordinate** to center the layout on that location [#7910]
+- On the **Flo layout**, tap the **Jump to coordinate** button and enter an **X and Y coordinate** to center the layout on that location [#7910]
 <!-- ![Jump to coordinate dialog on the Flo layout](_media/screenshots/3.3.0/JumpToCoordinate.png) -->
 
 ## ⏫ Level-ups
@@ -56,7 +56,7 @@ Type a node label, **scan a DM code**, or enter coordinates in Flo, and the layo
 ### *(In Dev)* 🧹 Safer robot clears [#9255]
 Clearing or taking a robot out of commission is now **coordinated end-to-end**, preventing half-cleared tasks and phantom faults!
 
-- *(In Dev)* Robot clears now **coordinate across planning, storage, and workstation services** with a clear `CLEARING` status and explicit rejection feedback in Flo when a robot cannot safely be cleared or taken out of commission [#10408] [#9279] [#9280] [#9282] [#9284] [#9285] [#9286] [#9287] [#9445] [#9512] [#9543] [#9558] [#9559] [#9563] [#9586] [#9587] [#9667] [#9668] [#9669] [#9702] [#9703] [#9705] [#9706] [#9707] [#9739] [#9774] [#9775] [#9776]
+- Robot clears now **coordinate across planning, storage, and workstation services** with a clear `CLEARING` status and explicit rejection feedback in Flo when a robot cannot safely be cleared or taken out of commission [#10408] [#9279] [#9280] [#9282] [#9284] [#9285] [#9286] [#9287] [#9445] [#9512] [#9543] [#9558] [#9559] [#9563] [#9586] [#9587] [#9667] [#9668] [#9669] [#9702] [#9703] [#9705] [#9706] [#9707] [#9739] [#9774] [#9775] [#9776]
 
 ### *(Testing)* 📦 Aisle 8 enabled at Locust Grove [#9594]
 Robots at Locust Grove can now **store and retrieve totes in aisle 8**!
@@ -75,9 +75,9 @@ Admins can now **limit who can run manual robot tasks** in Flo with a dedicated 
 ### *(To Do)* 👤 Puls user management [#9569]
 Users, roles and permissions are now **managed once in Puls** for every site, so user changes and access fixes reach sites faster and **end users get faster response times**!
 
-- *(To Do)* Puls syncs **users, roles, and permissions** down to each site so operators sign in locally with one account and PIN, and administrators can **manage those users, roles, and permissions in Puls** [#9790] [#9791] [#9792] [#9794] [#9795] [#9796] [#9798] [#9888]
-- *(In Review)* Flo now signs operators in over the site's **dedicated authentication connection** with TLS encryption [#9793] [#9797] [#9902]
-- *(Testing)* A confirmation from one site no longer stops a **user change meant for another site**, such as removing a user, from being delivered [#10122]
+- Puls syncs **users, roles, and permissions** down to each site so operators sign in locally with one account and PIN, and administrators can **manage those users, roles, and permissions in Puls** [#9790] [#9791] [#9792] [#9794] [#9795] [#9796] [#9798] [#9888]
+- Flo now signs operators in over the site's **dedicated authentication connection** with TLS encryption [#9793] [#9797] [#9902]
+- A confirmation from one site no longer stops a **user change meant for another site**, such as removing a user, from being delivered [#10122]
 
 ### *(In Dev)* 🗺️ Clearer reasons when path planning fails [#9519] [#9373]
 Path planning failures now **report the specific reason**, so site teams can diagnose blocked routes without digging through logs!
@@ -85,21 +85,21 @@ Path planning failures now **report the specific reason**, so site teams can dia
 ### *(In Dev)* *(Might be pushed)* 📡 Reliable Puls telemetry [#8633] [#9857]
 Site telemetry to Puls now **buffers safely until confirmed** and tracks whether each receiver is connected!
 
-- *(In Dev)* Sending services keep **unconfirmed messages in their own area Redis** (`redis-analytics`) until Puls acknowledges durable delivery, track live receiver connection status so analytics data isn't silently dropped during brief disconnects, and drop the unused worker-task update flow [#8626] [#8627] [#8628] [#8957] [#9566] [#9686] [#9687] [#9727]
-- *(Testing)* When an administrator removes a site, that site **no longer stays listed as down**, and a site that comes back is **tracked again** once it answers [#9906] [#10105]
-- *(In Dev)* Puls now records **tote moves**, including each tote's location, orientation and timing, along with **Mantis status and configuration updates** [#8301]
+- Sending services keep **unconfirmed messages in their own area Redis** (`redis-analytics`) until Puls acknowledges durable delivery, track live receiver connection status so analytics data isn't silently dropped during brief disconnects, and drop the unused worker-task update flow [#8626] [#8627] [#8628] [#8957] [#9566] [#9686] [#9687] [#9727]
+- When an administrator removes a site, that site **no longer stays listed as down**, and a site that comes back is **tracked again** once it answers [#9906] [#10105]
+- Puls now records **tote moves**, including each tote's location, orientation and timing, along with **Mantis status and configuration updates** [#8301]
 
 ### *(In Dev)* 📊 Faster Puls workstation analytics [#8789] [#8786]
 Puls now captures **workstation queue capacity, ideal and current WIP, and faster demand-event history** for SLA reporting!
 
-- *(In Dev)* Puls records **queue capacity** and **ideal vs. current WIP** per workstation [#9390] [#9391] [#9413]
-- *(Tested)* Workstation demand events now write to a **dedicated derived table**, speeding up multi-day SLA queries [#9298]
+- Puls records **queue capacity** and **ideal vs. current WIP** per workstation [#9390] [#9391] [#9413]
+- Workstation demand events now write to a **dedicated derived table**, speeding up multi-day SLA queries [#9298]
 
 ### *(In Review)* 📈 Secure Puls dashboards [#9653]
 Puls Superset dashboards are now **reachable over HTTPS with Azure AD sign-in** and tagged by tenant and site!
 
-- *(In Review)* Superset is now served over **HTTPS** at `superset.simplautomation.com` (and dev) with Azure AD sign-in, and dashboards deploy cleanly with **tenant and site tags** instead of name prefixes [#9615] [#9654] [#9718] [#9719] [#9787] [#9807] [#9823]
-- *(In Review)* New sites now get the **current Safety Zone dashboard** in Puls, including rebuilt charts for resolving locks and a new **Reasons** tab, so site teams can see why Safety Zones were locked [#9735]
+- Superset is now served over **HTTPS** at `superset.simplautomation.com` (and dev) with Azure AD sign-in, and dashboards deploy cleanly with **tenant and site tags** instead of name prefixes [#9615] [#9654] [#9718] [#9719] [#9787] [#9807] [#9823]
+- New sites now get the **current Safety Zone dashboard** in Puls, including rebuilt charts for resolving locks and a new **Reasons** tab, so site teams can see why Safety Zones were locked [#9735]
 
 ## 🪲 Bug fixes
 - *(Testing)* Ants no longer keep delivering totes to a workstation after it has been turned off [#9760] [#9459] [#9836]
