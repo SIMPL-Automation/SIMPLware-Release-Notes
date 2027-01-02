@@ -551,11 +551,13 @@
                     var CLASS = { 'To Do': 'todo', 'In Dev': 'dev', 'In Review': 'review', 'Testing': 'testing', 'Tested': 'tested' };
                     var css = '' +
                         '.release-status{margin:2.4em 0 1.2em;padding:1.2em 1.1em 1em;border:1px solid rgba(255,255,255,.12);border-radius:8px;background:rgba(255,255,255,.03);font-size:.92em}' +
-                        '.release-status-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.3em .8em;margin-bottom:.5em}' +
-                        '.release-status-title{font-weight:700;letter-spacing:.02em}' +
+                        '.release-status-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:.3em .8em;margin-bottom:.35em}' +
+                        '.release-status-title{font-weight:700;letter-spacing:.02em;line-height:1.2}' +
                         '.release-status-pct{margin-left:auto;font-weight:700;color:var(--color-status-tested)}' +
-                        '.release-status-asof{font-weight:400;letter-spacing:0;font-size:.85em;color:var(--color-simpl-rain);opacity:.7}' +
-                        '.release-status-pushed{font-weight:400;letter-spacing:0;font-size:.85em;color:var(--color-simpl-rain);opacity:.7;margin-left:.8em}' +
+                        '.release-status-asof{display:block;margin-top:0;line-height:1.2;font-weight:400;letter-spacing:0;font-size:.85em;color:var(--color-simpl-rain);opacity:.7}' +
+                        '.release-status-pushed{margin-left:auto;font-weight:600;letter-spacing:0;color:hsl(270, 25%, 68%)}' +
+                        '.release-status-sep{color:var(--color-simpl-rain);font-weight:400;white-space:pre}' +
+                        '.release-status-pushed + .release-status-sep + .release-status-pct{margin-left:0}' +
                         '.release-status-summary{color:var(--color-simpl-rain)}' +
                         '.release-status-summary strong{color:var(--color-status-tested)}' +
                         '.release-status-bar{display:flex;width:100%;height:24px;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.08)}' +
@@ -648,10 +650,14 @@
                         var head = el('div', 'release-status-head');
                         var asOf = fmtUpdated(updated);
                         var titleEl = el('span', 'release-status-title', entry.kind === 'hotfix' ? 'Hotfix status' : 'Release status');
-                        if (asOf) titleEl.appendChild(el('span', 'release-status-asof', ' as of ' + asOf));
+                        
+                        if (asOf) titleEl.appendChild(el('span', 'release-status-asof', 'as of ' + asOf));
                         head.appendChild(titleEl);
                         var pushed = entry.might_be_pushed ? n(entry.might_be_pushed.count) : 0;
-                        if (pushed) titleEl.appendChild(el('span', 'release-status-pushed', pushed + ' might be pushed'));
+                        if (pushed) {
+                            head.appendChild(el('span', 'release-status-pushed', pushed + ' might be pushed'));
+                            if (total) head.appendChild(el('span', 'release-status-sep', '·'));
+                        }
                         if (total) head.appendChild(el('span', 'release-status-pct', Math.round(100 * n(counts['Tested']) / total) + '% Tested'));
                         box.appendChild(head);
                         var barEl = bar(counts, total, false);
