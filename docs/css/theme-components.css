@@ -179,6 +179,15 @@
     color: var(--color-simpl-rain);
 }
 
+/* Undecided ticket on an upcoming release (no X.Y.Z-keep tag), drawn after its status badge. */
+.markdown-section .might-be-pushed-badge,
+.sidebar-nav .might-be-pushed-badge {
+    min-width: 0;
+    border-style: dashed;
+    font-weight: 600;
+    color: hsl(270, 25%, 68%);
+}
+
 /* Bullet count on a Known issues title, drawn as a filled circle. */
 .markdown-section .known-issue-count {
     box-sizing: border-box;
@@ -384,4 +393,17 @@ img[src*="simpl_automation_logo_inverse.png"] {
     .markdown-section .known-issues-toggle {
         display: none;
     }
+}
+
+/* Plain paragraphs line up with the ticket rows: same line spacing, and they stop before the ticket column. */
+.markdown-section p:not(li p):not(blockquote p):not(td p):not(th p):not(.release-status p) {
+    line-height: 1.2;
+    padding-right: 56px;
+}
+
+/* Images under a ticket row span the full width, below the text and ticket column. */
+.markdown-section li.note-row > .note-row-media {
+    grid-column: 1 / -1;
+    margin-top: 0.5em;
+    margin-bottom: 0.25em;
 }
